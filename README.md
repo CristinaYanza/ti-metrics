@@ -8,39 +8,45 @@
 
 | Badge | Estado | Hito Asociado |
 | :--- | :---: | :--- |
-| Data Wrangler | ![Data Wrangler](https://img.shields.io/badge/Data_Wrangler-Bloqueado-inactive?style=for-the-badge&logo=python) | Hito 1: Persistencia y APIs |
-| OOP Architect | ![OOP Architect](https://img.shields.io/badge/OOP_Architect-Bloqueado-inactive?style=for-the-badge&logo=diagrams.net) | Hito 2: Arquitectura POO |
-| PyTest Guardian | ![PyTest Guardian](https://img.shields.io/badge/PyTest_Guardian-Bloqueado-inactive?style=for-the-badge&logo=pytest) | Hito 3: Cobertura superior al 80 % |
-| AI Auditor | ![AI Auditor](https://img.shields.io/badge/AI_Auditor-Bloqueado-inactive?style=for-the-badge&logo=openai) | Hito 3: PROMPTS.md y TDD |
-| Git Flow Master | ![Git Flow Master](https://img.shields.io/badge/Git_Flow_Master-Bloqueado-inactive?style=for-the-badge&logo=github) | Transversal: Commits semánticos |
+| Data Wrangler | En revisión | Hito 1: Persistencia y APIs |
+| OOP Architect | En revisión | Hito 2: Arquitectura POO |
+| PyTest Guardian | Bloqueado | Hito 3: Cobertura superior al 80 % |
+| AI Auditor | Bloqueado | Hito 3: PROMPTS.md y TDD |
+| Git Flow Master | Bloqueado | Transversal: Commits semánticos |
 
 ## 1. Descripción del proyecto
 
 TI-Metrics es un proyecto desarrollado en Python para analizar registros de eventos de infraestructura tecnológica. Permite leer archivos CSV y JSON, validar registros, identificar duplicados y calcular métricas relacionadas con errores HTTP 500.
 
-También consulta información geográfica aproximada de direcciones IP mediante una API y genera un reporte con los resultados.
+Además, consulta información geográfica aproximada de direcciones IP mediante una API y genera reportes en formato JSON.
+
+En el segundo hito, el proyecto fue refactorizado mediante programación orientada a objetos, incorporando clases, herencia, polimorfismo y encapsulamiento para mejorar la organización y el mantenimiento del código.
 
 ## 2. Objetivos
 
 - Leer archivos CSV y JSON.
 - Validar registros e identificar datos inválidos.
 - Detectar registros duplicados.
-- Procesar datos mediante estructuras de Python.
+- Representar los eventos mediante una clase.
+- Aplicar herencia y polimorfismo en los analizadores de archivos.
+- Implementar encapsulamiento mediante atributos protegidos y propiedades.
 - Calcular la cantidad y el porcentaje de errores HTTP 500.
 - Identificar las direcciones IP con más errores.
 - Consultar información geográfica aproximada mediante una API.
 - Generar reportes en formato JSON.
+- Verificar el funcionamiento mediante pruebas unitarias.
 
 ## 3. Tecnologías utilizadas
 
 - Python 3
+- Programación orientada a objetos
 - Archivos CSV y JSON
 - Biblioteca `requests`
 - `collections.Counter`
 - API IP-API
 - Git y GitHub
 - PyCharm
-- Pytest (para las pruebas automatizadas que se incorporen)
+- Pytest
 
 ## 4. Estructura del proyecto
 
@@ -49,23 +55,37 @@ ti-metrics/
 ├── data/
 │   ├── logs.csv
 │   └── events.json
+├── docs/
+│   └── uml.md
 ├── reports/
 │   └── summary.json
 ├── src/
 │   ├── __init__.py
 │   ├── main.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── log_event.py
 │   ├── parsers/
 │   │   ├── __init__.py
+│   │   ├── base_parser.py
 │   │   ├── csv_parser.py
 │   │   └── json_parser.py
 │   ├── services/
 │   │   ├── __init__.py
+│   │   ├── event_service.py
 │   │   ├── geo_service.py
+│   │   ├── metrics_service.py
 │   │   └── report_service.py
 │   └── utils/
 │       └── __init__.py
 ├── tests/
-│   └── __init__.py
+│   ├── __init__.py
+│   ├── test_event_service.py
+│   ├── test_geo_service.py
+│   ├── test_log_event.py
+│   ├── test_metrics_service.py
+│   ├── test_parsers.py
+│   └── test_report_service.py
 ├── PROMPTS.md
 ├── README.md
 ├── requirements.txt
@@ -84,6 +104,12 @@ Para ejecutar el programa:
 
 ```bash
 python -m src.main
+```
+
+Para ejecutar las pruebas unitarias:
+
+```bash
+python -m pytest -v
 ```
 
 ## 6. Resultados de ejecución
@@ -108,15 +134,32 @@ El reporte se guarda en `reports/summary.json`.
 
 El proyecto utiliza IP-API para consultar información geográfica aproximada de las direcciones IP.
 
-Página del servicio: [http://ip-api.com/](http://ip-api.com/)
+Página del servicio: [IP-API](http://ip-api.com/)
 
 La disponibilidad de las consultas depende del servicio externo. La ubicación obtenida es aproximada.
 
-## 8. Bitácora de inteligencia artificial
+## 8. Pruebas unitarias
 
-El archivo `PROMPTS.md` documenta el uso de herramientas de inteligencia artificial durante el desarrollo. La bitácora debe reflejar las consultas realizadas, las sugerencias recibidas y las comprobaciones efectuadas sobre el código.
+Se implementaron pruebas unitarias con Pytest para verificar el funcionamiento de los diferentes componentes del proyecto.
 
-## 9. Control de versiones
+Los archivos de pruebas incluyen:
+
+- `test_event_service.py`
+- `test_geo_service.py`
+- `test_log_event.py`
+- `test_metrics_service.py`
+- `test_parsers.py`
+- `test_report_service.py`
+
+En la última ejecución se obtuvieron **18 pruebas aprobadas**.
+
+La cobertura de código todavía debe comprobarse para determinar si cumple el porcentaje solicitado para el badge PyTest Guardian.
+
+## 9. Bitácora de inteligencia artificial
+
+El archivo `PROMPTS.md` documenta el uso de herramientas de inteligencia artificial durante el desarrollo. Incluye las consultas realizadas, las respuestas recibidas, el análisis crítico y las soluciones aplicadas.
+
+## 10. Control de versiones
 
 El proyecto utiliza Git para registrar los cambios y GitHub para mantener el repositorio remoto.
 
@@ -130,8 +173,12 @@ Los commits siguen los prefijos semánticos establecidos en la guía de Programa
 
 Repositorio del proyecto: [CristinaYanza/ti-metrics](https://github.com/CristinaYanza/ti-metrics)
 
-## 10. Estado del proyecto
+## 11. Estado del proyecto
 
-El primer avance contempla la lectura de archivos CSV y JSON, la validación de datos, la identificación de duplicados, el cálculo de métricas, la consulta de la API y la generación del reporte JSON.
+El proyecto cuenta con las funcionalidades del primer hito y una refactorización orientada a objetos correspondiente al segundo hito.
 
-Los siguientes hitos incorporarán las mejoras de arquitectura, las pruebas automatizadas y los demás requisitos establecidos por la asignatura.
+Se mantiene la lectura de archivos CSV y JSON, la validación y deduplicación de registros, el cálculo de métricas, las consultas geográficas y la generación de reportes.
+
+Además, se incorporaron clases para organizar las responsabilidades del programa y pruebas unitarias para verificar su funcionamiento.
+
+Los siguientes avances permitirán continuar con los requisitos de cobertura de pruebas, auditoría de código y demás criterios establecidos por la asignatura.
