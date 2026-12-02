@@ -2,11 +2,9 @@ import json
 
 from src.services.report_service import ReportService
 
+
 def test_generar_reporte(tmp_path, monkeypatch):
-    monkeypatch.setattr(
-        "src.services.report_service.REPORTS_DIR",
-        tmp_path
-    )
+    monkeypatch.chdir(tmp_path)
 
     eventos = [
         {
@@ -44,7 +42,7 @@ def test_generar_reporte(tmp_path, monkeypatch):
         datos_geograficos
     )
 
-    assert ruta.exists()
+    assert ruta == "reports/summary.json"
 
     with open(ruta, "r", encoding="utf-8") as archivo:
         reporte = json.load(archivo)

@@ -1,0 +1,16 @@
+{
+    "proyecto": "TI-Metrics",
+    "resumen": {
+        "registros_csv": 0,
+        "registros_json": 0,
+        "registros_invalidos": 0,
+        "registros_duplicados": 0,
+        "eventos_unicos": 0
+    },
+    "metricas": {
+        "total_errores_500": 0,
+        "porcentaje_errores_500": 0.0,
+        "ips_criticas": []
+    },
+    "datos_geograficos": []
+}
