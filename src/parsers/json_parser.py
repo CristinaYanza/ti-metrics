@@ -1,12 +1,12 @@
 import json
 
-from src.parsers.base_parser import BaseLogParser, DATA_DIR
+from src.parsers.base_parser import BaseLogParser
 
 
 class JSONLogParser(BaseLogParser):
 
     def leer(self):
-        ruta = self.ruta or DATA_DIR / "events.json"
+        ruta = self.ruta or "data/events.json"
 
         try:
             with open(ruta, "r", encoding="utf-8") as archivo:

@@ -1,12 +1,12 @@
 import csv
 
-from src.parsers.base_parser import BaseLogParser, DATA_DIR
+from src.parsers.base_parser import BaseLogParser
 
 
 class CSVLogParser(BaseLogParser):
 
     def leer(self):
-        ruta = self.ruta or DATA_DIR / "logs.csv"
+        ruta = self.ruta or "data/logs.csv"
 
         try:
             with open(ruta, "r", encoding="utf-8", newline="") as archivo:
