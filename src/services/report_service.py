@@ -1,11 +1,7 @@
 import json
-from pathlib import Path
+import os
 
 from src.services.metrics_service import MetricsService
-
-
-BASE_DIR = Path(__file__).resolve().parents[2]
-REPORTS_DIR = BASE_DIR / "reports"
 
 
 class ReportService:
@@ -22,7 +18,7 @@ class ReportService:
         eventos,
         datos_geograficos
     ):
-        REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+        os.makedirs("reports", exist_ok=True)
 
         reporte = {
             "proyecto": "TI-Metrics",
@@ -37,7 +33,7 @@ class ReportService:
             "datos_geograficos": datos_geograficos
         }
 
-        ruta_reporte = REPORTS_DIR / "summary.json"
+        ruta_reporte = "reports/summary.json"
 
         with open(ruta_reporte, "w", encoding="utf-8") as archivo:
             json.dump(
